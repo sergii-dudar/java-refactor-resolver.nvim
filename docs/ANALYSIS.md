@@ -1,4 +1,4 @@
-# Java Refactor Module — Architecture & Analysis
+# java-refactor-resolver — Architecture & Analysis
 
 > Updated: 2026-05-30 | Status: Working, actively maintained | Files: 9 Lua modules (~1760 LOC)
 
@@ -47,14 +47,19 @@ process_registerd_changes()         — Main orchestration (init.lua)
 
 ### Integration Points
 
-- `plugins/navigation/fyler-nvim.lua` → `register_change()` in `on_rename` hook
-- `config/autocmds.lua` → `process_registerd_changes()` on fyler `BufUnload`
-- Both guarded by `java_util.is_java_project()`
+`integrations.lua` (since the move to the plugin, 2026-12-17):
+
+- `setup()` → neo-tree `file_renamed`/`file_moved` events, oil.nvim `OilActionsPost`, fyler.nvim `BufUnload` →
+  `process_registerd_changes()`
+- `fyler_on_rename()` → `register_change()` in the fyler.nvim `on_rename` hook
+- `snacks_rename_current()` → `process_single_file_change()` after `Snacks.rename`
+- No project check in the plugin: the user config calls them only in Java projects
 
 ### Dependencies
 
 External: `rg` (ripgrep), `fd`, `gsed`/`sed` (GNU sed), `find`
-Internal: `utils/{string,buffer,list}-util`, `utils/global-util`; reef.nvim: `reef.util` (former `common-util`), `reef.log`, `reef.ui.spinner`
+Internal (reef.nvim): `reef.util`, `reef.log`, `reef.ui.spinner`, `reef.string` (`contains`), `reef.buffer`
+(`find_buf_by_path`)
 
 ---
 

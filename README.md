@@ -88,4 +88,8 @@ The log is `java-refactor-resolver.log` in `stdpath("log")`.
 - No undo: the plugin changes the files directly, so commit first and check `git diff` after.
 - Class names in strings, for example `Class.forName("com.example.Foo")`, do not change.
 
+## More
+
+[Architecture](docs/ARCHITECTURE.md) and an [older analysis](docs/ANALYSIS.md) of the code.
+
 **Status: stable beta.** I use the plugin every day, and it has automated tests. The API can still change.
