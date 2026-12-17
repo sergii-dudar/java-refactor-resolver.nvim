@@ -1,5 +1,5 @@
 #!/bin/sh
-# Creates a tiny Maven-like Java project at $1 for exercising modules.java.refactor.
+# Creates a tiny Maven-like Java project at $1 for exercising java-refactor-resolver.
 #
 # Layout (main + mirrored tests):
 #   core/util     AppConstant, CardUtil (self-reference via CardUtil.class), Objects (same simple name as

@@ -1,15 +1,17 @@
-# Refactor module regression suite
+# Regression suite
 
-Headless, filesystem-level tests for `modules.java.refactor`. No plugin manager is loaded: Neovim runs with
-`-u NONE` and only this config directory on the runtime path, so the module and its `utils.*` dependencies are
-exercised exactly as in the editor, minus the terminal UI (`test_mode = true`).
+Headless, filesystem-level tests for java-refactor-resolver. No plugin manager is loaded: Neovim runs with
+`-u NONE` and only this plugin and reef.nvim on the runtime path, so the plugin and its `reef.*` dependencies are
+exercised exactly as in the editor, minus the terminal UI (`test_mode = true`). reef.nvim comes from `$REEF_PATH`,
+else `~/tools/nvim.projects/reef.nvim`, else the lazy.nvim folder. Neovim gets stdin from `/dev/null`: the `rg`
+searches of the plugin get no path, and `rg` reads stdin when it is a pipe.
 
 ```sh
 ./runall.sh          # every scenario; exit status = number of failures
 ./runall.sh s1 s3    # a subset
 ```
 
-Requirements: `nvim`, `rg`, `fd`, `gsed` (macOS) or `sed`, `javac`.
+Requirements: `nvim`, `rg`, `fd`, `gsed` (macOS) or `sed`, `javac`, reef.nvim.
 
 | File | Role |
 |---|---|
@@ -24,4 +26,4 @@ directory / package rename, two siblings leaving one package for different targe
 sub-package move, and a batch mixing a directory move with an unrelated file move.
 
 Fixtures live under `$TMPDIR/java-refactor-tests/<scenario>` and are left in place for inspection.
-The module log is `~/.local/state/nvim/logs/java-refactor.log`.
+The plugin log is `~/.local/state/nvim/logs/java-refactor-resolver.log`.

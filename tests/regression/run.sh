@@ -9,10 +9,26 @@ set -u
 P="$1"
 shift
 S=$(cd "$(dirname "$0")" && pwd)
-# tests/ -> refactor -> java -> modules -> lua -> <nvim config dir>
-CFG=$(cd "$S/../../../../.." && pwd)
+# tests/regression -> plugin root
+PLUGIN=$(cd "$S/../.." && pwd)
+# reef.nvim: $REEF_PATH, else ~/tools/nvim.projects/reef.nvim, else the lazy.nvim folder
+REEF=${REEF_PATH:-}
+if [ -z "$REEF" ]; then
+    for d in "$HOME/tools/nvim.projects/reef.nvim" "$HOME/.local/share/nvim/lazy/reef.nvim"; do
+        if [ -f "$d/lua/reef/log.lua" ]; then
+            REEF=$d
+            break
+        fi
+    done
+fi
+if [ -z "$REEF" ]; then
+    echo "reef.nvim not found: set REEF_PATH" >&2
+    exit 1
+fi
 
-(cd "$P" && nvim --headless -u NONE --cmd "set rtp+=$CFG" -l "$S/driver.lua" "$@" 2>&1)
+# stdin from /dev/null: the rg searches of the plugin get no path, and rg reads stdin when it is a pipe
+# (a headless run from a script would hang)
+(cd "$P" && nvim --headless -u NONE --cmd "set rtp+=$PLUGIN" --cmd "set rtp+=$REEF" -l "$S/driver.lua" "$@" </dev/null 2>&1)
 
 echo "=== TREE ==="
 (cd "$P" && find src -name '*.java' | sort)

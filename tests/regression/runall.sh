@@ -1,5 +1,5 @@
 #!/bin/sh
-# Regression suite for modules.java.refactor.
+# Regression suite for java-refactor-resolver.nvim.
 #
 #   runall.sh [scenario ...]        (default: all; exit status = number of failed scenarios)
 #
@@ -11,7 +11,7 @@ S=$(cd "$(dirname "$0")" && pwd)
 ROOT="${TMPDIR:-/tmp}/java-refactor-tests"
 M=src/main/java/com/acme/core
 T=src/test/java/com/acme/core
-LOG="${XDG_STATE_HOME:-$HOME/.local/state}/nvim/java-refactor.log"
+LOG="${XDG_STATE_HOME:-$HOME/.local/state}/nvim/logs/java-refactor-resolver.log"
 SEL="$*"
 fails=0
 errs=""

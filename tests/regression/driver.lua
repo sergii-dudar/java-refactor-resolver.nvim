@@ -1,11 +1,12 @@
--- Headless driver for modules.java.refactor (see README.md in this directory).
+-- Headless driver for java-refactor-resolver (see README.md in this directory).
 --
---   nvim --headless -u NONE --cmd 'set rtp+=<nvim config dir>' -l driver.lua <src> <dst> [<src> <dst> ...]
+--   nvim --headless -u NONE --cmd "set rtp+=<plugin root>" --cmd "set rtp+=<reef.nvim>" \
+--       -l driver.lua <src> <dst> [<src> <dst> ...]
 --
 -- Performs each move like a file manager would (rename, creating parent directories), registers it, then
 -- processes all registered changes in test mode and prints "RESULT: true|false".
 local args = _G.arg
-local refactor = require("modules.java.refactor")
+local refactor = require("java-refactor-resolver")
 refactor.test_mode = true
 
 for i = 1, #args, 2 do
