@@ -17,6 +17,7 @@ local log = logging.new({ name = "import-fixer", filename = "java-refactor-resol
 -- GNU sed (gsed on macOS), shell escaping, command helpers and the import writer live in constants.lua so that
 -- this file and sibling-usage-fixer.lua share one implementation.
 local sed = consts.sed
+local discard_stdout = consts.discard_stdout
 local shell_escape = consts.shell_escape
 local exec_and_read = consts.exec_and_read
 local add_import_line = consts.add_import_line
@@ -254,7 +255,7 @@ function M.fix_old_package_imports(opts)
                             replace_expr,
                             shell_escape(counterpart_file)
                         )
-                        local update_result = os.execute(update_cmd)
+                        local update_result = os.execute(update_cmd .. discard_stdout)
                         if update_result == 0 or update_result == true then
                             counterpart_fixes = counterpart_fixes + 1
                             log.info("Fixed counterpart file:", counterpart_file)

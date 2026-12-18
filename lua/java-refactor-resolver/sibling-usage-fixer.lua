@@ -14,6 +14,7 @@ local log = logging.new({ name = "sibling-usage-fixer", filename = "java-refacto
 -- GNU sed (gsed on macOS), shell escaping, command helpers and the import writer live in constants.lua so that
 -- this file and import-fixer.lua share one implementation.
 local sed = consts.sed
+local discard_stdout = consts.discard_stdout
 local shell_escape = consts.shell_escape
 local exec_and_read = consts.exec_and_read
 local add_import_line = consts.add_import_line
@@ -112,7 +113,7 @@ function M.fix_sibling_usage(opts)
         local sed_cmd =
             string.format("%s -i -E '%s; %s' %s", sed, replace_expr, replace_expr, shell_escape(opts.file_path))
 
-        local result = os.execute(sed_cmd)
+        local result = os.execute(sed_cmd .. discard_stdout)
         if not (result == 0 or result == true) then
             log.warn("Failed to update type references in:", opts.file_path)
             return false

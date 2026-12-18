@@ -18,6 +18,11 @@ M.package_roots = { M.main_dir, M.test_dir, M.main_resource_dir, M.test_resource
 -- OS-specific shell commands
 M.is_macos = vim.uv.os_uname().sysname == "Darwin"
 M.sed = M.is_macos and "gsed" or "sed"
+-- Appended to each sed command that runs through os.execute(). Inside the editor, the standard output of such a
+-- command is not a valid stream: GNU sed changes the file, but then ends with status 4 ("couldn't close stdout:
+-- Bad file descriptor"), and the result check takes a done change for a failure. The commands of the terminal
+-- split (executor.run_cmd) and headless runs have a valid stream and do not need it.
+M.discard_stdout = " >/dev/null"
 -- macOS xargs doesn't need -r (default behavior), Linux GNU xargs needs -r to skip empty input
 M.xargs = M.is_macos and "xargs" or "xargs -r"
 
@@ -219,7 +224,7 @@ function M.add_import_line(file_path, import_line)
         sed_cmd = string.format("%s -i '1i\\\n%s' %s", M.sed, import_line, M.shell_escape(file_path))
     end
     M.log.debug("Sed command:", sed_cmd)
-    local result = os.execute(sed_cmd)
+    local result = os.execute(sed_cmd .. M.discard_stdout)
     if not (result == 0 or result == true) then
         M.log.warn("Failed to add import:", import_line, "to", file_path)
         return false

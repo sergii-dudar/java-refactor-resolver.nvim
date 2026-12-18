@@ -2,6 +2,8 @@
 
 Fixes a Java project after you move or rename Java files and packages in a Neovim file manager.
 
+![A class and a package, moved and renamed in neo-tree: imports, type names and tests follow](demo/demo.gif)
+
 ## Features
 
 - **Package lines, imports and type names** of the moved classes, also after a rename, in all files that use them.
@@ -81,6 +83,12 @@ The log is `java-refactor-resolver.log` in `stdpath("log")`.
   `~/tools/nvim.projects/reef.nvim` or in the lazy.nvim folder, set `REEF_PATH` to its folder.
 - Run `tests/regression/runall.sh` for the regression suite. It moves files in a small Java project, then compiles
   the project with `javac`. See [tests/regression/README.md](tests/regression/README.md).
+
+## Demo
+
+`demo/render.sh` renders the GIF again with [VHS](https://github.com/charmbracelet/vhs). The tape
+`demo/demo.tape` drives a real Neovim with neo-tree and jdtls, with the keys of my config. The demo project
+uses JUnit and AssertJ: they must be in the local Maven repository.
 
 ## Limitations
 
